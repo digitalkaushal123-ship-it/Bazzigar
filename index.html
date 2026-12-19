@@ -234,5 +234,29 @@
         }, 1000);
     </script>
 
+
+  <!-- Ads Managed by Kaushal: WhatsApp contact in header and footer -->
+  <script>
+    (function () {
+      const contactUrl = 'https://wa.me/919296181503';
+      function createAdsCredit() {
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'display:block;width:100%;box-sizing:border-box;text-align:center;font-size:11px;line-height:1.45;padding:6px 8px;margin:4px auto;color:inherit;opacity:.78;';
+        const link = document.createElement('a');
+        link.href = contactUrl; link.target = '_blank'; link.rel = 'noopener noreferrer';
+        link.textContent = 'Ads Managed by – Kaushal';
+        link.style.cssText = 'color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;';
+        wrap.appendChild(link); return wrap;
+      }
+      const header = document.querySelector('header'); const main = document.querySelector('main');
+      const topCredit = createAdsCredit();
+      if (header) header.insertAdjacentElement('afterend', topCredit);
+      else if (main) main.insertAdjacentElement('beforebegin', topCredit);
+      else document.body.prepend(topCredit);
+      let footer = document.querySelector('footer');
+      if (!footer) { footer = document.createElement('footer'); if (main) main.insertAdjacentElement('afterend', footer); else document.body.appendChild(footer); }
+      footer.appendChild(createAdsCredit());
+    })();
+  </script>
 </body>
 </html>
